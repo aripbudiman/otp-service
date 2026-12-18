@@ -103,7 +103,7 @@ Untuk mengunci versi, set `IMAGE_TAG=1.0.0` (tersedia setelah push git tag `v1.0
 
 ## Publikasi ke GitHub Packages
 
-Workflow [docker-publish.yml](.github/workflows/docker-publish.yml) mem-build dan mem-push image saat push ke `main` atau tag `v*.*.*`.
+Workflow [docker-publish.yml](.github/workflows/docker-publish.yml) mem-build dan mem-push image saat push ke `main`/`master` atau tag `v*.*.*`.
 
 1. Push repo ke GitHub.
 2. Settings → Actions → General → Workflow permissions → **Read and write**.
