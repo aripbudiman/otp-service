@@ -1,0 +1,6 @@
+.git
+.github
+.env
+.env.*
+ebin
+docker-compose.yml

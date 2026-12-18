@@ -1,0 +1,7 @@
+{application, otp_service,
+ [{description, "Service OTP sederhana"},
+  {vsn, "1.0.0"},
+  {modules, [otp_app, otp_store, otp_http]},
+  {registered, [otp_sup, otp_store]},
+  {applications, [kernel, stdlib, crypto, inets]},
+  {mod, {otp_app, []}}]}.

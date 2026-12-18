@@ -1,0 +1,19 @@
+services:
+  otp-service:
+    image: ${IMAGE:-ghcr.io/owner/otp-service}:${IMAGE_TAG:-latest}
+    build: .
+    container_name: otp-service
+    restart: unless-stopped
+    environment:
+      API_KEY: ${API_KEY:?API_KEY wajib diisi di .env (min. 16 karakter)}
+      PORT: ${PORT:-8080}
+      BIND: ${BIND:-0.0.0.0}
+    ports:
+      - "${HOST_PORT:-8080}:${PORT:-8080}"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/ebin:uid=65534,gid=65534
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
